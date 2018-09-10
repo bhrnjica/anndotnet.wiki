@@ -4,6 +4,7 @@ ANNdotNET –  is an open source project for deep learning. The project is writt
 The project is based on Microsoft CNTK (CogNitive ToolKit) Microsoft open source library for deep learning. It is supposed to be higher API for deep learning in .NET, but also provides, data preparation and transformation from rawDataSet in to mlreadyDataset, monitoring the training process with additional evaluation functions, capability of early stopping during training, model evaluation and validation, exporting and deployment options. 
 The process of creating, training, validation, evaluating and exporting models is provided from the GUI Application and does not require knowledge for supported programming languages. The ANNdotNET is ideal for engineers which are not familiar with programming languages.
 # Software Requirements
+![ANNdotNET v1.0 Start Window](https://bhrnjica.files.wordpress.com/2018/09/anndotnetv1-0startwnd.jpg)
 ANNdotNET is pure x64 application, and cannot run on x86 (32 bit) systems. In order to run the application, the following requirements must be met:
 - Windows 7, 8 or 10 with x64 architecture
 - .NET 2.0 and NET Framework 4.7.1
