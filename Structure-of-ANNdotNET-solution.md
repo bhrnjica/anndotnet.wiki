@@ -16,3 +16,11 @@ ANNdotNET solution can be grouped on several components:
 
 **Unit Tests** – set of unit tests and console projects which test the implementation of the library.
 ![ANNdotNET solution structure](https://bhrnjica.files.wordpress.com/2018/09/anndotnetv1-0solution.jpg)
+
+# System requirements
+In order to run and develop ANNdotNET based solution the following system requirements must be met:
+Windows 8 x64 or higher,
+- Visual Studio 2017 (Community, Professional or Enterprise),
+- .NET Framework 4.7.1,
+- .NET Core 2.0
+- Git source control tool.
