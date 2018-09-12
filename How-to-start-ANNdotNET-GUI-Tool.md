@@ -15,6 +15,8 @@ The following image shows Iris Flower Identification project opened in ANNdotNET
 
 <img src="https://bhrnjica.files.wordpress.com/2018/09/anndotnetv1-0-iris-project.jpg" alt="ANNdotNET Application" width="450">
 
-The second option is similar as in case of ANNdotNET Tool. Only difference is the startup project which in this case should be `anndotnet.wnd`
+# How to run ANNdotNET GUI Tool from source code
+
+The second option is similar as in case of [ANNdotNET Tool](https://github.com/bhrnjica/anndotnet/wiki/How-to-compile,-build-and-start-ANNdotNET-Tool). Only difference is the startup project which in this case should be `anndotnet.wnd`, which is shown on the image below.
 
 <img src="https://bhrnjica.files.wordpress.com/2018/09/anndotnetv1-0wndtoolsolution1.jpg" alt="ANNdotNET Application" width="450">
