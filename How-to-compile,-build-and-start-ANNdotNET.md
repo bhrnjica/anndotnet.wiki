@@ -1,14 +1,29 @@
-# How to start with ANNdotNET console tool 
+# How to start with ANNdotNET Tool 
 In order to compile and build ANNdotNET solution, the following actions must be performed:
 - Clone solution by typing: git clone https://github.com/bhrnjica/anndotnet
 - Run Visual Studio 2017 and open anndotnet.sln solution file. 
-- Set anndotnet.tool – as startup project
+- Set **anndotnet.tool.net** – as startup project
 - Change system architecture of the solution from Any CPU to x64
 
-[https://bhrnjica.files.wordpress.com/2018/09/anndotnetv1-0confmng.jpg](ANNdotNET Configuration Manager)
+![](https://bhrnjica.files.wordpress.com/2018/09/anndotnetv1-0confmng.jpg)
 
 - Once the previous actions are performed the Solution window looks like:
-[ANNdotNEt Solution](https://bhrnjica.files.wordpress.com/2018/09/anndotnetv1-0wndtoolsolution.jpg)
-- From the Program.cs file select one of several implemented solutions uncomment the code and run the solution. 
+
+![Solution Explorer](https://bhrnjica.files.wordpress.com/2018/09/anndotnetv1-0solution01.jpg)
+
+- From the Program.cs file select one of several implemented solutions un-comment the code and run the solution. For example un-comment Iris sample which is presented in the following code snippet:
+
+```csharp
+//Iris flower recognition
+//Famous multi class classification datset: https://archive.ics.uci.edu/ml/datasets/iris
+var mlConfigFile2 = "./model_mlconfigs/iris_mlconfig";
+Console.WriteLine(Environment.NewLine);
+Console.WriteLine($"****Iris flower recognition****");
+Console.WriteLine(Environment.NewLine);
+var token2 = new CancellationToken();
+MachineLearning.Run(mlConfigFile2, DeviceDescriptor.UseDefaultDevice(), token2, trainingProgress, null);
+```
+
 - Once the project is executed the following output is present:
+![](https://bhrnjica.files.wordpress.com/2018/09/anndotnetv1-0-iris-example1.jpg)
 
