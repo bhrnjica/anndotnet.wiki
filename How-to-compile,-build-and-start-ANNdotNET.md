@@ -5,7 +5,7 @@ In order to compile and build ANNdotNET solution, the following actions must be 
 - Set **anndotnet.tool.net** – as startup project
 - Change system architecture of the solution from Any CPU to x64
 
-![](https://bhrnjica.files.wordpress.com/2018/09/anndotnetv1-0confmng.jpg)
+<img src="https://bhrnjica.files.wordpress.com/2018/09/anndotnetv1-0confmng.jpg" alt="alt text" width="450">
 
 - Once the previous actions are performed the Solution window looks like:
 
