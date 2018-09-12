@@ -4,3 +4,5 @@ The following links provides useful information in order to start using and deve
 - [Introduction to ANNdotNET](https://github.com/bhrnjica/anndotnet/wiki/Introduction-of-ANNdotNET)
 - [Structure of ANNdotNET opensource project](https://github.com/bhrnjica/anndotnet/wiki/Structure-of-ANNdotNET-solution)
 - [Quick video tutorials](https://github.com/bhrnjica/anndotnet/wiki/Quick-video-tutorials)
+- [How to build and run ANNdotNET Tool](https://github.com/bhrnjica/anndotnet/wiki/How-to-compile,-build-and-start-ANNdotNET-Tool)
+[How to build and run ANNdotNET GUI Tool](https://github.com/bhrnjica/anndotnet/wiki/How-to-start-ANNdotNET-GUI-Tool)
