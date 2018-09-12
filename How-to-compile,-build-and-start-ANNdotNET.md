@@ -1,4 +1,4 @@
-# How to compile and run ANNdotNET Tool 
+
 In order to compile and build ANNdotNET solution, the following actions must be performed:
 - Clone solution by typing: `git clone https://github.com/bhrnjica/anndotnet` in console,
 - Run Visual Studio 2017 and open anndotnet.sln solution file,
