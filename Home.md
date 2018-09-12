@@ -1,4 +1,4 @@
-Welcome to the anndotnet wiki!
+Welcome to the ANNdotNET wiki!
 
 The following links provides useful information in order to start using and developing ANNdotNET:
 - [Introduction to ANNdotNET](https://github.com/bhrnjica/anndotnet/wiki/Introduction-of-ANNdotNET)
