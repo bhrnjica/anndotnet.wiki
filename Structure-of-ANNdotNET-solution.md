@@ -15,7 +15,7 @@ ANNdotNET solution can be grouped on several components:
 **Excel AddIn** is implementation of Microsoft Office AddIn for model deployment in to Excel. Using ANNdotNET Excel AddIn, trained model can be used in Excel like ordinary excel formula. This is very handy for model deployment into production when only Excel is need in order to used the model.
 
 **Unit Tests** – set of unit tests and console projects which test the implementation of the library.
-![ANNdotNET solution structure](https://bhrnjica.files.wordpress.com/2018/09/anndotnetv1-0solution.jpg)
+![ANNdotNET solution structure](https://bhrnjica.files.wordpress.com/2018/09/anndotnetv1-0solution1.jpg)
 
 # System requirements
 In order to run and develop ANNdotNET based solution the following system requirements must be met:
