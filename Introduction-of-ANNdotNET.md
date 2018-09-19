@@ -25,9 +25,10 @@ In pre-calculated projects the user can find how to use various neural network c
 
 # Software Requirements
 
-ANNdotNET is pure x64 application, and cannot run on x86 (32 bit) systems. In order to run the application, the following requirements must be met:
-- Windows 7, 8 or 10 with x64 architecture
-- .NET 2.0 and NET Framework 4.7.1
-- CPU/GPU support.
+ANNdotNET is x64 windows desktop application, and cannot run on x86 (32 bit) systems. In order to run the application, the following requirements must be met:
+- Windows 10 with x64 architecture
+- NET Framework 4.7.2
+- [Visual C++ 2017 version 15.4 v14.11 toolset](https://aka.ms/vs/15/release/vc_redist.x64.exe)
+- [Visual C++ Redistributable Packages for Visual Studio 2013](https://www.microsoft.com/en-us/download/details.aspx?id=40784)
 
-Note: The application automatically detects GPU capability on your machine and use it in training and evaluation, otherwise it will use CPU.
+Note: The application is tested on clean Windows Pro 10 1709 build. Probably the application will run on Windows 8 and Windows 7 as well, but those systems are not tested. 
