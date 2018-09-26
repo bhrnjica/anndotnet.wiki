@@ -117,3 +117,8 @@ The process of creating mlconfig file, starts by data transformation where the
 rawdataset transforms into training and validation mlreadyDataset. The
 mlreadyDataset is the data set which is created from the rawDataSet, with
 format, features and label definition which the CNTK library can recognize.
+
+## Related links
+[ANN Project File](https://github.com/bhrnjica/anndotnet/wiki/ANN-Project-File)
+
+[MLConfig File](https://github.com/bhrnjica/anndotnet/wiki/Machine-Learning-CONFIGuration,-mlconfig-file)
