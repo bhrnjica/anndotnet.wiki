@@ -22,7 +22,7 @@ file holds different ml configuration. This is very handy in case you want to
 find best possible neural network model for different ml configuration. This is
 natural way of doing data science.
 
-![](https://github.com/bhrnjica/anndotnet/tree/master/docs/images/14ab6f259a54b6e22d50b2fcba593dc4.jpg)
+![](https://github.com/bhrnjica/anndotnet/blob/master/docs/images/14ab6f259a54b6e22d50b2fcba593dc4.jpg)
 
 On the other hand, ANNdotNET CMD is based on mlconifg file only. It can handle
 only one filer per session. Any mlconfig file created with GUI tool can be run
@@ -41,7 +41,7 @@ Press New button command in ANNdotNET GUI in order to start creating a new
 project. Once the project is created, user must load raw dataset in order to
 create ml config file.
 
-To create mlconfig file manually, please see section about manualy create
+To create mlconfig file manually, please see section about manually create
 mlconfig file.
 
 File structure in ANNdotNET
@@ -55,7 +55,7 @@ Say we create a new project called “Project01”. The folder named “Projcet0
 created, as well as project file named “Projct01.ann”. Those two items are shown
 on the following image:
 
-![](https://github.com/bhrnjica/anndotnet/tree/master/docs/images/7c1df576bf4ced8ef8bee8415aee3ebb.png)
+![](https://github.com/bhrnjica/anndotnet/blob/master/docs/images/7c1df576bf4ced8ef8bee8415aee3ebb.png)
 
 Once the project (annproject) is created, we can load raw dataset file. The raw
 dataset file (rawDataSet) is the file contains data of the problem we are going
@@ -68,7 +68,7 @@ solution.
 Once we load the rawDataSet, the project file structure now looks like on the
 following image.
 
-![](https://github.com/bhrnjica/anndotnet/tree/master/docs/images/ca93bf7412de5eeebd40d94ea561c057.png)
+![](https://github.com/bhrnjica/anndotnet/blob/master/docs/images/ca93bf7412de5eeebd40d94ea561c057.png)
 
 Notice, that rawDataSet file is created in the project folder and renamed
 according to the ANNdotNET naming convention. So, loaded rawDataSet is renamed
@@ -90,7 +90,7 @@ easy way to follow file structures. Each ml configuration contains folders and
 files arranged within the folder. The following image shows files and folder
 structure of ANNdotNET ml configuration.
 
-![](https://github.com/bhrnjica/anndotnet/tree/master/docs/images/2edfc159cd9c3a555178b966b46e9dbd.png)
+![](https://github.com/bhrnjica/anndotnet/blob/master/docs/images/2edfc159cd9c3a555178b966b46e9dbd.png)
 
 Depending of stage of completeness, the ml configuration can consist of the
 following folders:
