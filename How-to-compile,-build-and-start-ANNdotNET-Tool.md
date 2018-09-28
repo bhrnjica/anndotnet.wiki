@@ -16,7 +16,7 @@ In order to compile and build ANNdotNET solution, the following actions must be 
 ```csharp
 //Iris flower recognition
 //Famous multi class classification datset: https://archive.ics.uci.edu/ml/datasets/iris
-var mlConfigFile2 = "./model_mlconfigs/iris_mlconfig";
+var mlConfigFile2 = "./model_mlconfigs/iris.mlconfig";
 Console.WriteLine(Environment.NewLine);
 Console.WriteLine($"****Iris flower recognition****");
 Console.WriteLine(Environment.NewLine);
