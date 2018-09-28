@@ -1,8 +1,8 @@
 
 In order to compile and build ANNdotNET solution, the following actions must be performed:
 - Clone solution by typing: `git clone https://github.com/bhrnjica/anndotnet` in console,
-- Run Visual Studio 2017 and open anndotnet.sln solution file,
-- Set **anndotnet.tool.net** – as startup project,
+- Run Visual Studio 2017 and open `anndotnet.gui.net.sln` solution file,
+- Set `anndotnet.tool.net` – as startup project,
 - Change system architecture of the solution from _Any CPU_ to _x64_.
 
 <img src="https://bhrnjica.files.wordpress.com/2018/09/anndotnetv1-0confmng.jpg" alt="alt text" width="450">
