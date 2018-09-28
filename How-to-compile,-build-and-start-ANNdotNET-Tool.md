@@ -21,9 +21,11 @@ Console.WriteLine(Environment.NewLine);
 Console.WriteLine($"****Iris flower recognition****");
 Console.WriteLine(Environment.NewLine);
 var token2 = new CancellationToken();
-MachineLearning.Run(mlConfigFile2, DeviceDescriptor.UseDefaultDevice(), token2, trainingProgress, null);
+var result = MachineLearning.Run(mlConfigFile2, DeviceDescriptor.UseDefaultDevice(), token2, trainingProgress, null);
+//evaluate model and export the result of testing
+MachineLearning.EvaluateModel(mlConfigFile2, result.BestModelFile, DeviceDescriptor.UseDefaultDevice());
 ```
 
 - Once the project is executed the following output is present:
-![](https://bhrnjica.files.wordpress.com/2018/09/anndotnetv1-0-iris-example1.jpg)
+![](https://github.com/bhrnjica/anndotnet/blob/master/docs/images/8a2d83c23a750272fd0bcdc4ff927f53.png)
 
