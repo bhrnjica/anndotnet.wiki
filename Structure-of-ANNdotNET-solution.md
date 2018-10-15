@@ -21,6 +21,6 @@ ANNdotNET solution can be grouped on several components:
 In order to run and develop ANNdotNET based solution the following system requirements must be met:
 Windows 8 x64 or higher,
 - Visual Studio 2017 (Community, Professional or Enterprise),
-- .NET Framework 4.7.1,
+- .NET Framework 4.7.2,
 - .NET Core 2.0
 - Git source control tool.
