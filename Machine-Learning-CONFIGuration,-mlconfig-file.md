@@ -23,7 +23,7 @@ and how to create it from scratch. The mlconfig file consist of 8 keywords:
 Each above keyword consists of several parameters and values. The syntax of the
 mlconfig file allows you to create as many empty lines as you like. In case you
 want to add comment in the file, the sentence must begin with exclamation ‘!’.
-Order of the keywords is irrelevant. **Every keyword must end in one line. **
+Order of the keywords is irrelevant. Every keyword must end in one line.
 
 For example, the following content represent typical mlconfig file:
 
