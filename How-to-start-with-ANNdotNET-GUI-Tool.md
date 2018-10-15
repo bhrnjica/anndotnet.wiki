@@ -19,6 +19,6 @@ The following image shows Iris Flower Identification project opened in ANNdotNET
 
 The second option is similar as in case of [ANNdotNET Tool](https://github.com/bhrnjica/anndotnet/wiki/How-to-compile,-build-and-start-ANNdotNET-Tool). Only difference is the startup project which in this case should be `anndotnet.wnd`, which is shown on the image below.
 
-<img src="https://bhrnjica.files.wordpress.com/2018/09/anndotnetv1-0wndtoolsolution1.jpg" alt="ANNdotNET Application" width="450">
+<img src="https://bhrnjica.files.wordpress.com/2018/10/14684be79e3fc6460a7908db00e0b616.jpg" alt="ANNdotNET Application" width="450">
 
 To recap the section, once the user download the source code and open it by using Visual Studio, the anndotnet.wnd should be selected as startup project. Beside startup project, user also should change the system architecture to x64, and press F5. Once the Visual Studio compiles and builds the solution, the ANNdotNET windows desktop application is shown on the user’s machine. 
