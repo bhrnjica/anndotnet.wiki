@@ -4,84 +4,57 @@ mlconfig file
 In this section it will be briefly described the structure of the mlconfig file,
 and how to create it from scratch. The mlconfig file consist of 8 keywords:
 
-1.  configid: - unique identifier of the mlconfig,
-
-2.  metadata:- meta information about dataset.
-
-3.  features: - defines features for the model
-
-4.  labels: - defines labels for the model
-
-5.  network: - defines neural network model to be trained
-
-6.  learning: - defines learning parameters,
-
-7.  training: - defines training parameters,
-
-8.  path – defines paths to files needed during training and evaluation.
+- `configid`: - unique identifier of the mlconfig,
+- `metadata`:- meta information about dataset.
+- `features`: - defines features for the model
+- `labels`: - defines labels for the model
+- `network`: - defines neural network model to be trained
+- `learning`: - defines learning parameters,
+- `training`: - defines training parameters,
+- `path `– defines paths to files needed during training and evaluation.
 
 Each above keyword consists of several parameters and values. The syntax of the
 mlconfig file allows you to create as many empty lines as you like. In case you
 want to add comment in the file, the sentence must begin with exclamation ‘!’.
 Order of the keywords is irrelevant. Every keyword must end in one line.
 
-For example, the following content represent typical mlconfig file:
+For example, the following content represent typical `mlconfig `file:
 
->   !\*\*\*\*\*\*\*ANNdotNET v1.0\*\*\*\*\*\*\*\*\*\*\*\*
+!\*\*\*\*\*\*\*ANNdotNET v1.0\*\*\*\*\*\*\*\*\*\*\*\*
+!Iris mlconfig file iris.mlconfig
+!configid represent the unique identified of the configuration
+modelid:33fe0968-d640-4b53-97dc-982dcf2b1cad
 
->   !Iris mlconfig file iris.mlconfig
+!metada contains information about data set.
+metadata:\|Column01:sepal_length;Numeric;Feature;Ignore;|Column02:sepal_width;Numeric;Feature;Ignore;|Column03:petal_length;Numeric;Feature;Ignore;|Column04:petal_width;Numeric;Feature;Ignore;|Column05:species;Category;Label;Ignore;setosa;versicolor;virginica
 
->   !configid represent the unique identified of the configuration
+!Information about features. The line contains
+! two groups of features: NumericFeatures and Product fetaure
 
->   **modelid**:33fe0968-d640-4b53-97dc-982dcf2b1cad
+features:\|NumFeatures 4 0 \|Product 10 0
 
->   !metada contains information about data set.
+!Information about label
+labels:\|species 3 0
 
->   **metadata**:\|Column01:sepal_length;Numeric;Feature;Ignore;|Column02:sepal_width;Numeric;Feature;Ignore;|Column03:petal_length;Numeric;Feature;Ignore;|Column04:petal_width;Numeric;Feature;Ignore;|Column05:species;Category;Label;Ignore;setosa;versicolor;virginica
+!Network configuration
+network:\|Layer:Normalization 0 0 0 None 0 0 \|Layer:Dense 5 0 0 ReLU 0 0 \|Layer:Dense 3 0 0 Softmax 0 0
 
->   !Information about features. The line contains
+!Learning parameter information
+learning:\|Type:SGDLearner \|LRate:0.01 \|Momentum:0.9 \|Loss:CrossEntropyWithSoftmax\|Eval:ClassificationAccuracy\|L1:0\|L2:0
 
->   ! two groups of features: NumericFeatures and Product fetaure
+!Training parameters information
+training:\|Type:default \|BatchSize:65 \|Epochs:1000 \|Normalization:0 \|RandomizeBatch:False \|SaveWhileTraining:1 \|ProgressFrequency:50 \|ContinueTraining:0 \|TrainedModel:models model_at_952of1000_epochs_TimeSpan_636720117054117391
 
->   **features**:\|NumFeatures 4 0 \|Product 10 0
+!Components of the mlconfig paths
+paths:\|Training:data\\mldataset_train \|Validation:data\\mldataset_valid \|Test:data\\mldataset_valid \|TempModels:temp_models \|Models:models \|Result:FFModel_result.csv \|Logs:log
 
->   !Information about label
-
->   **labels**:\|species 3 0
-
->   !Network configuration
-
->   **network**:\|Layer:Normalization 0 0 0 None 0 0 \|Layer:Dense 5 0 0 ReLU 0
->   0 \|Layer:Dense 3 0 0 Softmax 0 0
-
->   !Learning parameter information
-
->   learning:\|Type:SGDLearner \|LRate:0.01 \|Momentum:1
->   \|Loss:CrossEntropyWithSoftmax\|Eval:ClassificationAccuracy\|L1:0\|L2:0
-
->   !Training parameters information
-
->   **training**:\|Type:default \|BatchSize:65 \|Epochs:1000 \|Normalization:0
->   \|RandomizeBatch:False \|SaveWhileTraining:1 \|ProgressFrequency:50
->   \|ContinueTraining:0
->   \|TrainedModel:models\\model_at_952of1000_epochs_TimeSpan_636720117054117391
-
->   !Components of the mlconfig paths
-
->   **paths**:\|Training:data\\mldataset_train
->   \|Validation:data\\mldataset_valid \|Test:data\\mldataset_valid
->   \|TempModels:temp_models \|Models:models \|Result:FFModel_result.csv
->   \|Logs:log
-
-configid
---------
+# configid
 
 this GUID value is generated automatically and supposed to be unique identifier
 for the mlconfig file. When mlconfig file is created manualy, it can be any
 string value.
 
-metada:
--------
+# metada:
 
 The metadata keyword contains meta information about dataset. The information is
 arranged as list of columns, where each column contains: name, type, kind of
