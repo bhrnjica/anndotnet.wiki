@@ -162,7 +162,7 @@ network of arbitrary size.
 `Type `of network parameters can have the following value:
 
 - `Normalization `– implements normalization layer,
-- Scale - implements layer of scalar value, each feature is multiply by this value. This layer is handy when modelling time series, in order to normalize data.
+- `Scale `- implements layer of scalar value, each feature is multiply by this value. This layer is handy when modelling time series, in order to normalize data.
 - `Dense `– implements dense layer
 - `Embedding`- implements Embedding layer.
 - `DropOut `-implements dropout layer.
@@ -187,8 +187,7 @@ Other layer parameters can be summarizing to:
 
 Schematic picture of sample network model which is presented as list of layer is
 shown below:
-
-![](Images/32de751099d58f038ab281c3f8b29651.png)
+![](https://github.com/bhrnjica/anndotnet/blob/master/docs/images/32de751099d58f038ab281c3f8b29651.png)
 
 The last layer in the sequence must be the output layer.
 
