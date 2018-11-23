@@ -13,7 +13,7 @@ In order to write proper mlconfig file, the user should define 8 keywords:
 - `network`: - defines neural network model to be trained
 - `learning`: - defines learning parameters,
 - `training`: - defines training parameters,
-- `path `– defines paths to files needed during training and evaluation.
+- `path`:– defines paths to files needed during training and evaluation.
 
 Each keyword consists of several parameters (`pn`) and values (`pv`) which must be specified in one line. In case mlkeyword is defined in more than one line the mlcofing will not be parsed correctly. mlconfig keyword defined set of parameters through defining parameter names, followed by parameter values. 
 
