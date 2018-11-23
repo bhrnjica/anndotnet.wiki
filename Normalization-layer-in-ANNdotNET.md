@@ -50,7 +50,7 @@ Now that we have average and std values for each feature, we can create network 
 features. In case of categorical features, normalization should not be applied,so normalization layer should be created only for numerical group of features.
 
 The following example shows two groups of features Item and Sale.
-`|Item 1 0 0 0 0 0 0 0 0 0 \|Sale 18 10 14 6 5 18 14 6 4 19 12 20 19 12 2 6 16 9 13 10 2 5 5 5 6 6 10 9 12 4 |item_cnt 3`
+`|Item 1 0 0 0 0 0 0 0 0 0 |Sale 18 10 14 6 5 18 14 6 4 19 12 20 19 12 2 6 16 9 13 10 2 5 5 5 6 6 10 9 12 4 |item_cnt 3`
 
 As can be seen we have Item which is typical categorical variable represented
 with One-Hot encoding vector, and Sale features which is numerical group of
