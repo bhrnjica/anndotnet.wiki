@@ -46,27 +46,27 @@ For example, the following content represent typical `mlconfig `file:
 modelid:33fe0968-d640-4b53-97dc-982dcf2b1cad
 
 !metada contains information about data set.
-metadata:\|Column01:sepal_length;Numeric;Feature;Ignore;|Column02:sepal_width;Numeric;Feature;Ignore;|Column03:petal_length;Numeric;Feature;Ignore;|Column04:petal_width;Numeric;Feature;Ignore;|Column05:species;Category;Label;Ignore;setosa;versicolor;virginica
+metadata:|Column01:sepal_length;Numeric;Feature;Ignore;|Column02:sepal_width;Numeric;Feature;Ignore;|Column03:petal_length;Numeric;Feature;Ignore;|Column04:petal_width;Numeric;Feature;Ignore;|Column05:species;Category;Label;Ignore;setosa;versicolor;virginica
 
 !Information about features. The line contains
 ! two groups of features: NumericFeatures and Product fetaure
 
-features:\|NumFeatures 4 0 \|Product 10 0
+features:|NumFeatures 4 0 |Product 10 0
 
 !Information about label
-labels:\|species 3 0
+labels:|species 3 0
 
 !Network configuration
-network:\|Layer:Normalization 0 0 0 None 0 0 \|Layer:Dense 5 0 0 ReLU 0 0 \|Layer:Dense 3 0 0 Softmax 0 0
+network:|Layer:Normalization 0 0 0 None 0 0 |Layer:Dense 5 0 0 ReLU 0 0 |Layer:Dense 3 0 0 Softmax 0 0
 
 !Learning parameter information
-learning:\|Type:SGDLearner \|LRate:0.01 \|Momentum:0.9 \|Loss:CrossEntropyWithSoftmax \|Eval:ClassificationAccuracy\|L1:0\|L2:0
+learning:|Type:SGDLearner |LRate:0.01 |Momentum:0.9 |Loss:CrossEntropyWithSoftmax |Eval:ClassificationAccuracy|L1:0|L2:0
 
 !Training parameters information
-training:\|Type:default \|BatchSize:65 \|Epochs:1000 \|Normalization:0 \|RandomizeBatch:False \|SaveWhileTraining:1 \|ProgressFrequency:50 \|ContinueTraining:0 \|TrainedModel:models model_at_952of1000_epochs_TimeSpan_636720117054117391
+training:|Type:default |BatchSize:65 |Epochs:1000 |Normalization:0 |RandomizeBatch:False |SaveWhileTraining:1 |ProgressFrequency:50 |ContinueTraining:0 |TrainedModel:models model_at_952of1000_epochs_TimeSpan_636720117054117391
 
 !Components of the mlconfig paths
-paths:\|Training:data\\mldataset_train \|Validation:data\\mldataset_valid \|Test:data\\mldataset_valid \|TempModels:temp_models \|Models:models \|Result:FFModel_result.csv \|Logs:log
+paths:|Training:data\\mldataset_train |Validation:data\\mldataset_valid \|Test:data\\mldataset_valid |TempModels:temp_models |Models:models |Result:FFModel_result.csv |Logs:log
 ```
 # configid
 
@@ -78,7 +78,7 @@ The metadata keyword contains meta information about data set. The information i
 arranged as list of columns, where each column contains: name, type, kind of
 variable, missing value type, and class values in case of categorical variable. 
 
-`metadata:\|Column01:[name];[type];[kind];[missingtype] \|Column02:[name];[type];[kind];[missingtype];[cv1][cv2]\|Column03:.... ` 
+`metadata:|Column01:[name];[type];[kind];[missingtype] |Column02:[name];[type];[kind];[missingtype];[cv1][cv2]|Column03:.... ` 
 Values cv1, cv2, cv3 are class values of categorical variable in second column.
 
 > Note: The number of columns must be the same as number of dimensions of features and
@@ -89,8 +89,8 @@ Values cv1, cv2, cv3 are class values of categorical variable in second column.
 When describing features and labels in the mlconfig file, the following signatures
 should be applied:
 
-features:\|[featurename1] [dim] [isSparsedata] \|[featurename2] [dim1;dim2] [isSparsedata] ...
-labels:\|[labelname1] [dim] [isSparsedata] \|[labelname2] [dim1;dim2;dim3] [isSparsedata] ...
+features:|[featurename1] [dim] [isSparsedata] |[featurename2] [dim1;dim2] [isSparsedata] ...
+labels:|[labelname1] [dim] [isSparsedata] |[labelname2] [dim1;dim2;dim3] [isSparsedata] ...
 
 Each feature and label are defined with 3 parameters:
 - `name `- name of the variable. The name must be the same as the name from the dataset file.
@@ -99,8 +99,8 @@ Each feature and label are defined with 3 parameters:
 
 So, in case of iris data set features are define:
 ```
-features:\|iris_measures 1;4 0  
-labels:\|species 3 0
+features:|iris_measures 1;4 0  
+labels:|species 3 0
 ```
 
 It means the iris data set has 4 features which is grouped in `iris_measures`
@@ -110,8 +110,8 @@ The keyword `labels `is defined as species with `one-hot encoding` vector of 3 c
 Assume we have an example for features and labels definition with the following
 case:
 ```
-features:\|year 3 1 \|month 12 1\|shop 52 1\|item 5100 1\|cnt_past3m 3 0
-labels:\|item_cnt_month 1 1 0
+features:|year 3 1 |month 12 1|shop 52 1|item 5100 1|cnt_past3m 3 0
+labels:|item_cnt_month 1 1 0
 ```
 As can be seen, in this example there are 5 different group of features. The
 features are described in the following text:
@@ -125,7 +125,7 @@ Definition of features and labels are closely related on how mlready dataset is
 generated. In case of the above definition one row for corresponded mlready
 data set is given as:
 
-` \|year 2:1 \|item 3906:1 \|cnt_past3m 0.02696543 0.02696543 0.02696543\|item_cnt_month 0.02696543`
+` |year 2:1 |item 3906:1 |cnt_past3m 0.02696543 0.02696543 0.02696543|item_cnt_month 0.02696543`
 
 We can see that the row defines with 3 groups of features and one group of
 labels. Two features are category and one is numeric feature. Also label is of
@@ -140,11 +140,11 @@ network: keyword defines the network model. It can be of type:
 
 -   default – all network parameters are provided in the ml config file,
 
--   custom - network model are provided as C\# method in extension project.
+-   custom - network model are provided as C# method in extension project.
 
 In order to define custom network model, the following line must be defined:
 
-network:\|Layer:Custom
+network:|Layer:Custom
 
 So, when first layer is of Custom type, the API tries to call the delegate
 method specified by the last argument of the MachineLearning.Run. In case the
@@ -154,8 +154,8 @@ specifying the exception message.
 For default network type we can define various network models. The network
 keyword has the following signature:
 
-network:\|Layer1:[Type][HDimension] [CDimension] [DropOutPrecentige]
-[Activation] [Peephole] [Stabilization] \|Layer2: :[Type][HDimension]
+network:|Layer1:[Type][HDimension] [CDimension] [DropOutPrecentige]
+[Activation] [Peephole] [Stabilization] |Layer2: :[Type][HDimension]
 [CDimension] [DropOutPrecentige] [Activation] [Peephole] [Stabilization] …
 
 As can be seen, network consist of layers. Each Layer has 7 parameters which may
@@ -208,9 +208,9 @@ ANNdotNET GUI Tool. The graphical representation of the model is shown on the
 image above. The following text describes the network model in the mlconfig
 file:
 
->   network:\|Layer:Normalization 0 0 0 None 0 0 \|Layer:Embedding 10 0 0 None 0
->   0 \|Layer:LSTM 240 240 0 TanH 1 1 \|Layer:Drop 0 0 20 None 0 0 \|Layer:Dense
->   20 0 0 TanH 0 0 \|Layer:Dense 1 0 0 None 0 0
+>   network:|Layer:Normalization 0 0 0 None 0 0 |Layer:Embedding 10 0 0 None 0
+>   0 |Layer:LSTM 240 240 0 TanH 1 1 |Layer:Drop 0 0 20 None 0 0 |Layer:Dense
+>   20 0 0 TanH 0 0 |Layer:Dense 1 0 0 None 0 0
 
 The model is defined as: EmbeddedLSTM network which has several different layers
 in the network. Since we are dealing with numerical data, the first layer is
@@ -229,8 +229,8 @@ learning:
 The learning: keyword defines the learning parameter. The signature of the
 keyword is the following:
 
->   learning:\|Type:[name] \|LRate:[value] \|Momentum:[value] \|Loss:[funname]
->   \|Eval:[funname]
+>   learning:|Type:[name] |LRate:[value] |Momentum:[value] |Loss:[funname]
+>   |Eval:[funname]
 
 The learning keyword has 5 parameters:
 
@@ -238,12 +238,12 @@ The learning keyword has 5 parameters:
     MomentumSGDLearner, FSAdaGradLearner, AdaGradLearner, AdamLearner)
 
 2.  LRate: - indicates the learning rate which represent the real value. Example
-    (\|LRate:0.01)
+    (|LRate:0.01)
 
-3.  Momentum – defines momentum for the learner. Example (\|Momentum:0.9)
+3.  Momentum – defines momentum for the learner. Example (|Momentum:0.9)
 
 4.  Loss: - defines the loss function for the learner. Example
-    (\|Loss:SquaredError).
+    (|Loss:SquaredError).
 
 5.  Eval: - defines the function during testing and evaluation for the model.
 
@@ -277,8 +277,8 @@ like:
 
 The same set of parameters in mlconfig file looks like:
 
->   learning:\|Type:AdaGradLearner \|LRate:0.01 \|Momentum:0.9
->   \|Loss:SquaredError\|Eval:SquaredError\|L1:0\|L2:0
+>   learning:|Type:AdaGradLearner |LRate:0.01 |Momentum:0.9
+>   |Loss:SquaredError|Eval:SquaredError|L1:0|L2:0
 
 The learner type is AdaGradLearner, with 0.01 of learning rate, and 0.9 of
 momentum. The loss function is Squared error, and the evaluation function is
@@ -290,18 +290,18 @@ training:
 The training: keyword defines the training parameters. Typical training
 parameters defined in mlconfig file are:
 
->   training: \|Type:[type] \|BatchSize:[number] \|Epochs:[number]
->   \|Normalization:[Feature1 Feature2 …] \|SaveWhileTraining:[0/1]
->   \|RandomizeBatch:[0/1] \|ProgressFrequency:[0/1] \|FullTraininfSetEval:[0/1]
+>   training: |Type:[type] |BatchSize:[number] |Epochs:[number]
+>   |Normalization:[Feature1 Feature2 …] |SaveWhileTraining:[0/1]
+>   |RandomizeBatch:[0/1] |ProgressFrequency:[0/1] |FullTraininfSetEval:[0/1]
 
 The first parameter is the type which indicates should we used default, or
 custom implemented minibatch source. Possible values (custom, default).
 
 The BatchSize defines the size for the batch for the trainer. Possible values
-are 1 to size of training data set. Example (\|BatchSize:125)
+are 1 to size of training data set. Example (|BatchSize:125)
 
 The Epoch: defines the number of cycles the trainer processes all samples from
-the training dataset. Example (\|Epochs:12)
+the training dataset. Example (|Epochs:12)
 
 The Normalization: defines if the network model contains the Normalization layer
 which will normalize the data. Normalization layer is described
@@ -319,10 +319,10 @@ report about training progress.
 
 Simple example of training keyword which is defined in Solar production example:
 
-training:\|Type:default \|BatchSize:500 \|Epochs:1000 \|Normalization:0
-\|RandomizeBatch:False \|SaveWhileTraining:1 \|ProgressFrequency:2
-\|ContinueTraining:0
-\|TrainedModel:models\\model_at_81of1000_epochs_TimeSpan_636720261828457405
+training:|Type:default |BatchSize:500 |Epochs:1000 |Normalization:0
+|RandomizeBatch:False |SaveWhileTraining:1 |ProgressFrequency:2
+|ContinueTraining:0
+|TrainedModel:models\\model_at_81of1000_epochs_TimeSpan_636720261828457405
 
 Training process is defined with default implemented minibatch source, with 500
 size of batch which will not be randomized, with no normalization, with saving
