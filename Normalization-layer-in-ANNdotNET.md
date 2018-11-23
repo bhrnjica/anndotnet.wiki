@@ -24,12 +24,12 @@ In order to implement Normalization layer, the following requirements must be me
 - within network model creation, the normalization layer should be define
     after input layer is defined.
 
-# Calculation of mean and standard deviation for training data set
+## Calculation of mean and standard deviation for training data set
 
 Before network creation, we should prepare mean and standard deviation
 parameters which will be used in the Normalization layer as constants.
 Hopefully, the CNTK has the static method in the Minibatch source class for this
-purpose “MinibatchSource.ComputeInputPerDimMeansAndInvStdDevs”. The method takes
+purpose `MinibatchSource.ComputeInputPerDimMeansAndInvStdDevs`. The method takes
 the whole training data set defined in the minibatch and calculate the
 parameters.
 ```csharp
@@ -56,13 +56,13 @@ features.
 
 The MLConfig file should be defined as:
 
-- `features:|Item 10 0 \|Sale 30 0`
+- `features:|Item 10 0 |Sale 30 0`
 - `labels:|item_cnt 1 0`
 
 Based on the above sample, we should define normalization only for Sale feature.
 So, the training parameters may be defined as:
 
-training: \|Type: default \|BatchSize: 480 \|Normalization:Sale|Epochs:1000 |SaveWhileTraining: 1 |RandomizeBatch: 1|ProgressFrequency: 1 |FullTrainingSetEval:1
+training: |Type:default|BatchSize: 480|Normalization:Sale|Epochs:1000|SaveWhileTraining: 1|RandomizeBatch: 1|ProgressFrequency: 1|FullTrainingSetEval:1
 
 As can be seen Normalization contains only features group which is numerical.For example in case there are two numerical features group Sales and Prices,normalization would be defined as: `|Normalization:Sale;Prices`.
 
