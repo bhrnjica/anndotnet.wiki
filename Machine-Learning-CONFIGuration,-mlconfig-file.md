@@ -155,9 +155,7 @@ keyword has the following signature:
 ```
 network:|Layer1:[Type][Param1] [Param2] [Param3] [FParam] [BParam1] [BParam2] |Layer2:[Type][Param1] [Param2] [Param3] [FParam] [BParam1] [BParam2]|Layer3:...
 ```
-As can be seen, network consist of layers. Each Layer has 7 parameters which may
-be define. You can have as many layers as you like. This means you can make
-network of arbitrary size.
+As can be seen, network consist of layers. Each Layer has 7 parameters which may be define. You can have as many layers as you like. This means you can make network of arbitrary size.
 
 `Type `of network parameters can have the following value:
 
@@ -281,73 +279,44 @@ Training process is defined with default implemented minibatch source, with 500 
 
 ![](https://github.com/bhrnjica/anndotnet/blob/master/docs/images/f2e2ab5a082b6a823c1362ced8452332.png)
 
-
-Paths in mlconfig 
-==================
+# `Paths:`
 
 The last keyword is paths, which contains file paths for correctly working
 mlconfig.
 
-1.  Training: - path of the training dataset file
-
-2.  Validation: - path of the validation dataset file¸
-
-3.  Test: - path of the test dataset file used for evaluation
-
-4.  Tempodels: - path where models are stred during training process
-
-5.  Models: - path where sored the best model once the training process finished
-
-6.  Result: - full path name where the result of the evaluation process stored.
-
-7.  Logs – path of log folder. Location of log files.
+- `Training`: - path of the training dataset file
+- `Validation`: - path of the validation dataset file¸
+- `Test`: - path of the test dataset file used for evaluation
+- `TemModels`: - path where models are stred during training process
+- `Models`: - path where sored the best model once the training process finished
+- `Result`: - full path name where the result of the evaluation process stored.
+- `Logs `– path of log folder. Location of log files.
 
 The last 6 keywords are self-explained and example of using them are presented
 in the case of solar production example:
 
->   paths:\|Training:data\\solar_cntk_train.ctf
->   \|Validation:data\\solar_cntk_val.ctf \|Test:data\\solar_cntk_test.ctf
->   \|TempModels:temp_models \|Models:models
->   \|Result:solar_production_result.csv \|Logs:log
+`paths:|Training:data\\solar_cntk_train.ctf|Validation:data\\solar_cntk_val.ctf \|Test:data\\solar_cntk_test.ctf|TempModels:temp_models \|Models:models|Result:solar_production_result.csv \|Logs:log`
 
-As can be seen, paths define training, validation and testing data sets, storing
-models during training and final stage. And the path where the result will be
-stored when the model will be evaluated.
+As can be seen, paths keyword defines the path for `training`, `validation `and `testing `data sets, storing models during training and final stage, and the path where the result will be stored when the model is evaluated.
 
-Other information about mlconfig file
-=====================================
+# Other information about mlconfig file
 
-The mlconfig file can define comments, which are important during explanation
-about some parameters and options. All examples provided in the MLFactory
-solution are commented and each parameters is explained.
+The mlconfig file can define comments, which are important during explanation about some parameters and options. All examples provided in the MLFactory solution are commented and each parameters is explained.
 
-Beside comment very important information is separator. There are three kinds of
-separators:
+Beside comment very important information is separator. There are three kinds of separators:
+-`:` -double point
+-`|` -vertical line,
+- ` `  - space,
+- `;` semicolon.
 
-1.  ‘:’ -double point
-
-2.  ‘\|’ -vertical line,
-
-3.  ‘ ‘ - space,
-
-4.  ‘;’ semicolon.
-
-Double point separates the keyword and set of parameters, as well as parameters
-names of their values.
-
+Double point separates the keyword and set of parameters, as well as parameters names of their values.
 Vertical line separates keyword parameters.
-
-Space separates parameter values, and semicolon separated list of values for the
-parameter.
+Space separates parameter values, and semicolon separated list of values for the parameter.
 
 So, let’s see the following example:
 
->   network:\|Layer:LSTM 240 240 0 TanH 1 1 \|Layer:Dense 20 0 0 TanH 0 0
+`network:|Layer:LSTM 240 240 0 TanH 1 1 |Layer:Dense 20 0 0 TanH 0 0`
 
-Network keyword is separated by ‘:’ from its parameters (\|Layer…..). Then ‘\|’
-separates different network layers (:\|Layer:LSTM 240 240 0 TanH 1 1, \|Layer:
-Dense 20 0 0 TanH 0 0). Each network layer is separated by vertical line \|.
-Each layer’s parameters are separated by space. In case the parameter has list
-of values element list are separated by semicolon.
+Network keyword is separated by `:` from its parameters (`|Layer…..`). Then `|` separates different network layers (`:|Layer:LSTM 240 240 0 TanH 1 1, |Layer:Dense 20 0 0 TanH 0 0`). Each network layer is separated by vertical line `|`.Each layer’s parameters are separated by space. In case the parameter has list of values element list are separated by semicolon.
 
 **Note: After double point space is not allow.**
