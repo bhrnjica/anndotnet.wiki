@@ -21,9 +21,9 @@ For example, the following text represent typical annproject :
 project:|Name:SolarProduction |Type:Default |ValidationSetCount:20 |PrecentigeSplit:1|MLConfigs:LSTMMLConfig |Info:
 
 !raw dataset and metadata information
-data:\|RawData:SolarProduction_rawdata.txt|Column01:time;Ignore;Ignore;Ignore;|Column02:solar.past;Numeric;Feature;Ignore;|Column03:solar.current;Numeric;Label;Ignore;
+data:|RawData:SolarProduction_rawdata.txt|Column01:time;Ignore;Ignore;Ignore;|Column02:solar.past;Numeric;Feature;Ignore;|Column03:solar.current;Numeric;Label;Ignore;
 !parser information
-parser:\|RowSeparator:rn|ColumnSeparator: ;|Header:0|SkipLines:0
+parser:|RowSeparator:rn|ColumnSeparator: ;|Header:0|SkipLines:0
 ```
 The text above defined the project Solar production annproject, where raw data set stored in SolarProduction_rawdata.txt, and contains three columns: time,solar.past and solar.total columns. The first column (time) is marked as ignored
 which means it will be excluded from the creation of the ml ready data set. The `solar.past` column is marked as feature, and `solar.current` is marked as label.
