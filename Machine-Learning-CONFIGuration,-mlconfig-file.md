@@ -116,8 +116,8 @@ labels:|item_cnt_month 1 1 0
 As can be seen, in this example there are 5 different group of features. The
 features are described in the following text:
 
-- feature name: = `year`, with dimension of 3, and it is sparse data (1).
-- feature name: = `item`, with 5100 dimensions, and this feature is sparse data (1).
+- feature name: `year`, with dimension of 3, and it is sparse data (1).
+- feature name: `item`, with 5100 dimensions, and this feature is sparse data (1).
 - feature name: `cnt_past3m`, with 3 dimensions, and this data is not (0)  sparse.
 - label name: `item_cnt_month`, with 1 dimension, and it is not (0) sparse data.
 
@@ -177,13 +177,13 @@ network of arbitrary size.
 
 Other layer parameters can be summarizing to:
 
-- Type [layertype] - type layer name
-- Param1[number] – defines the first numeric parameter of the layer.Depending of the layer it has different meaning.
-- Param2[number] – defines the second numeric parameter of the layer.
-- FParam [name] – defines parameter indicated function (activation, arithmetic, or other function ).
-- Param3 [number]- defines the third numeric parameter of the layer.
-- BParam1 [0,1] - defines Boolean value parameter.
-- BParam2 [0,1] - defines Boolean value parameter.
+- `Type [layertype]` - type layer name
+- `Param1[number]` – defines the first numeric parameter of the layer.Depending of the layer it has different meaning.
+- `Param2[number]` – defines the second numeric parameter of the layer.
+- `FParam [name]` – defines parameter indicated function (activation, arithmetic, or other function ).
+- `Param3 [number]`- defines the third numeric parameter of the layer.
+- `BParam1 [0,1]` - defines Boolean value parameter.
+- `BParam2 [0,1]` - defines Boolean value parameter.
 
 Schematic picture of sample network model which is presented as list of layer is
 shown below:
@@ -191,37 +191,34 @@ shown below:
 
 The last layer in the sequence must be the output layer.
 
-Example of bike sharing network model
--------------------------------------
+# Example of bike sharing network model
 
 The Bike Sharing example can be found and opened from the Start Page of
 ANNdotNET GUI Tool. The graphical representation of the model is shown on the
 image above. The following text describes the network model in the mlconfig
 file:
 
->   network:|Layer:Normalization 0 0 0 None 0 0 |Layer:Embedding 10 0 0 None 0
->   0 |Layer:LSTM 240 240 0 TanH 1 1 |Layer:Drop 0 0 20 None 0 0 |Layer:Dense
->   20 0 0 TanH 0 0 |Layer:Dense 1 0 0 None 0 0
+```
+network:|Layer:Normalization 0 0 0 None 0 0 |Layer:Embedding 10 0 0 None 0 0 |Layer:LSTM 240 240 0 TanH 1 1 |Layer:Drop 0 0 20 None 0 0 |Layer:Dense 20 0 0 TanH 0 0 |Layer:Dense 1 0 0 None 0 0
+```
 
-The model is defined as: EmbeddedLSTM network which has several different layers
+The model is defined as: `EmbeddedLSTM `network which has several different layers
 in the network. Since we are dealing with numerical data, the first layer is
-Normalization which normalizes the numerical features’ value. Only numerical
+`Normalization `which normalizes the numerical features value. Only numerical
 values are normalized with this layer, which means other categorical features
-are remain the same. Then the Embedding layer is added in order to reduce the
+are remain the same. Then the `Embedding `layer is added in order to reduce the
 features number, since we have 40 features. With embedding layer, we reduce 40
-features to 10, and then we add LSTM layer with 240 output dimensions. After
-LSTM we add some dropout and dense layers. Since the label layer has dimension
+features to 10, and then we add `LSTM `layer with 240 output dimensions. After
+`LSTM `we add some dropout and dense layers. Since the label layer has dimension
 of 1, the last layer in the network must match the output layer dimension. The
 last layer doesn’t have activation function, since we except the any value.
 
-learning:
-=========
+# learning:
 
 The learning: keyword defines the learning parameter. The signature of the
 keyword is the following:
 
->   learning:|Type:[name] |LRate:[value] |Momentum:[value] |Loss:[funname]
->   |Eval:[funname]
+`learning:|Type:[name] |LRate:[value] |Momentum:[value] |Loss:[funname]|Eval:[funname]`
 
 The learning keyword has 5 parameters:
 
