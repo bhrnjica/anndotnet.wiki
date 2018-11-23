@@ -1,8 +1,7 @@
 mlconfig file
 =============
 
-In this section it will be briefly described the structure of the mlconfig file,
-and how to create it from scratch.The mlconfig file represent central part of the ANNdotNET tool, since it is a basic file in order to run deep learning with ANNdotNET.
+In this section it will be briefly described the structure of the mlconfig file,and how to create it from scratch.The mlconfig file represent central part of the ANNdotNET tool, since it is a basic file in order to run deep learning with ANNdotNET.
 
 In order to write proper mlconfig file, the user should define 8 keywords:
 
@@ -28,15 +27,15 @@ Parameter name (`pn`) may have one or more parameter values (> pv). Each paramet
 
 `[mlkeyword]:|[pn1]:[pv1] [pv2]` or `[mlkeyword]:|[pn1]:[pv1];[pv2]`
 
-Semicolon and space can be mixed in case some parameter value can be of different type. For example, input feature can be a vector or matrix or tensor. For example this is correct ml syntax;
+Semicolon and space can be mixed in case some parameter value can be of different type. For example, input feature can be a vector or matrix or tensor. For example this is correct ml syntax:
+
 `[mlkeyword]:|[pn1]:[pv11;pv12] [pv2] [pv3]`
+
 The last syntax indicates the first parameter value, consist of two numbers, then second and third parameter values are just a values.
 
 ## Making comment in the `mlcofig `file
 
-mlconfig file allows you to create as many empty lines as you like. In case you
-want to add comment in the file, the sentence must begin with exclamation ‘!’.
-Order of the keywords is irrelevant. Every keyword must end in one line.
+mlconfig file allows you to create as many empty lines as you like. In case you want to add comment in the file, the sentence must begin with exclamation ‘!’. Order of the keywords is irrelevant. Every keyword must end in one line.
 
 For example, the following content represent typical `mlconfig `file:
 ```
@@ -74,9 +73,7 @@ Each `mlconifg` has unique identifier GUID. The GUID value is generated automati
 `modelid:[guid_string]`
 
 # metadata:
-The metadata keyword contains meta information about data set. The information is
-arranged as list of columns, where each column contains: name, type, kind of
-variable, missing value type, and class values in case of categorical variable. 
+The metadata keyword contains meta information about data set. The information is arranged as list of columns, where each column contains: name, type, kind of variable, missing value type, and class values in case of categorical variable. 
 
 `metadata:|Column01:[name];[type];[kind];[missingtype] |Column02:[name];[type];[kind];[missingtype];[cv1][cv2]|Column03:.... ` 
 Values cv1, cv2, cv3 are class values of categorical variable in second column.
@@ -86,8 +83,7 @@ Values cv1, cv2, cv3 are class values of categorical variable in second column.
 
 # features: and labels:
 
-When describing features and labels in the mlconfig file, the following signatures
-should be applied:
+When describing features and labels in the mlconfig file, the following signatures should be applied:
 
 features:|[featurename1] [dim] [isSparsedata] |[featurename2] [dim1;dim2] [isSparsedata] ...
 labels:|[labelname1] [dim] [isSparsedata] |[labelname2] [dim1;dim2;dim3] [isSparsedata] ...
@@ -103,36 +99,25 @@ features:|iris_measures 1;4 0
 labels:|species 3 0
 ```
 
-It means the iris data set has 4 features which is grouped in `iris_measures`
-name, with 1x4 dimensions, which identifies 4 features and it is not written in sparse data.
-The keyword `labels `is defined as species with `one-hot encoding` vector of 3 classes
+It means the iris data set has 4 features which is grouped in `iris_measures` name, with 1x4 dimensions, which identifies 4 features and it is not written in sparse data. The keyword `labels `is defined as species with `one-hot encoding` vector of 3 classes
 
-Assume we have an example for features and labels definition with the following
-case:
+Assume we have an example for features and labels definition with the following case:
 ```
 features:|year 3 1 |month 12 1|shop 52 1|item 5100 1|cnt_past3m 3 0
 labels:|item_cnt_month 1 1 0
 ```
-As can be seen, in this example there are 5 different group of features. The
-features are described in the following text:
+As can be seen, in this example there are 5 different group of features. The features are described in the following text:
 
 - feature name: `year`, with dimension of 3, and it is sparse data (1).
 - feature name: `item`, with 5100 dimensions, and this feature is sparse data (1).
 - feature name: `cnt_past3m`, with 3 dimensions, and this data is not (0)  sparse.
 - label name: `item_cnt_month`, with 1 dimension, and it is not (0) sparse data.
 
-Definition of features and labels are closely related on how mlready dataset is
-generated. In case of the above definition one row for corresponded mlready
-data set is given as:
+Definition of features and labels are closely related on how mlready dataset is generated. In case of the above definition one row for corresponded mlready data set is given as:
 
 `|year 2:1 |item 3906:1 |cnt_past3m 0.02696543 0.02696543 0.02696543|item_cnt_month 0.02696543`
 
-We can see that the row defines with 3 groups of features and one group of
-labels. Two features are category and one is numeric feature. Also label is of
-numeric type, since it has only one dimension.
-
-It is recommended to review other examples to see how the features and labels
-defined.
+We can see that the row defines with 3 groups of features and one group of labels. Two features are category and one is numeric feature. Also label is of numeric type, since it has only one dimension. It is recommended to review other examples to see how the features and labels defined.
 
 # network: 
 
@@ -145,13 +130,10 @@ In order to define custom network model, the following line must be defined:
 
 `network:|Layer:Custom`
 
-So, when first layer is of `Custom `type, the API tries to call the delegate
-method specified by the last argument of the `MachineLearning.Run`. In case the
-custom model implementation is not provided, the exception is thrown by
+So, when first layer is of `Custom `type, the API tries to call the delegate method specified by the last argument of the `MachineLearning.Run`. In case the custom model implementation is not provided, the exception is thrown by
 specifying the exception message.
 
-For default network type we can define various network models. The network
-keyword has the following signature:
+For default network type we can define various network models. The network keyword has the following signature:
 ```
 network:|Layer1:[Type][Param1] [Param2] [Param3] [FParam] [BParam1] [BParam2] |Layer2:[Type][Param1] [Param2] [Param3] [FParam] [BParam1] [BParam2]|Layer3:...
 ```
@@ -183,38 +165,27 @@ Other layer parameters can be summarizing to:
 - `BParam1 [0,1]` - defines Boolean value parameter.
 - `BParam2 [0,1]` - defines Boolean value parameter.
 
-Schematic picture of sample network model which is presented as list of layer is
-shown below:
+Schematic picture of sample network model which is presented as list of layer is shown below:
 ![](https://github.com/bhrnjica/anndotnet/blob/master/docs/images/32de751099d58f038ab281c3f8b29651.png)
 
 The last layer in the sequence must be the output layer.
 
 # Example of bike sharing network model
 
-The Bike Sharing example can be found and opened from the Start Page of
-ANNdotNET GUI Tool. The graphical representation of the model is shown on the
-image above. The following text describes the network model in the mlconfig
-file:
+The Bike Sharing example can be found and opened from the Start Page of ANNdotNET GUI Tool. The graphical representation of the model is shown on the image above. The following text describes the network model in the mlconfig file:
 
 ```
 network:|Layer:Normalization 0 0 0 None 0 0 |Layer:Embedding 10 0 0 None 0 0 |Layer:LSTM 240 240 0 TanH 1 1 |Layer:Drop 0 0 20 None 0 0 |Layer:Dense 20 0 0 TanH 0 0 |Layer:Dense 1 0 0 None 0 0
 ```
 
-The model is defined as: `EmbeddedLSTM `network which has several different layers
-in the network. Since we are dealing with numerical data, the first layer is
-`Normalization `which normalizes the numerical features value. Only numerical
-values are normalized with this layer, which means other categorical features
-are remain the same. Then the `Embedding `layer is added in order to reduce the
-features number, since we have 40 features. With embedding layer, we reduce 40
-features to 10, and then we add `LSTM `layer with 240 output dimensions. After
-`LSTM `we add some dropout and dense layers. Since the label layer has dimension
-of 1, the last layer in the network must match the output layer dimension. The
+The model is defined as: `EmbeddedLSTM `network which has several different layers in the network. Since we are dealing with numerical data, the first layer is `Normalization `which normalizes the numerical features value. Only numerical
+values are normalized with this layer, which means other categorical features are remain the same. Then the `Embedding `layer is added in order to reduce the features number, since we have 40 features. With embedding layer, we reduce 40
+features to 10, and then we add `LSTM `layer with 240 output dimensions. After `LSTM `we add some dropout and dense layers. Since the label layer has dimension of 1, the last layer in the network must match the output layer dimension. The
 last layer doesn’t have activation function, since we except the any value.
 
 # learning:
 
-The learning: keyword defines the learning parameters. The signature of the
-keyword is the following:
+The learning: keyword defines the learning parameters. The signature of the keyword is the following:
 
 `learning:|Type:[name]|LRate:[value]|Momentum:[value]|Loss:[funname]|Eval:[funname]`
 
@@ -224,8 +195,8 @@ The learning keyword has 5 parameters:
     `MomentumSGDLearner`, `FSAdaGradLearner`, `AdaGradLearner`, `AdamLearner`)
 - `LRate`: - indicates the learning rate which represent the real value. Example (`|LRate:0.01`)
 - `Momentum `– defines momentum for the learner. Example (`|Momentum:0.9`)
-- Loss: - defines the loss function for the learner.Supported loss functions:`SquaredError`,`BinaryCrossEntropy`,`CrossEntropyWithSoftmax`. Example (`|Loss:SquaredError`).
-- Eval: - defines the function during testing and evaluation for the model. Supported functions:`SquaredError`,`ClassificationError`,`ClassificationAccuracy`,`RMSError`,`MSError`. 
+- Loss: - defines the loss function for the learner.Supported loss functions:`SquaredError`, `BinaryCrossEntropy`, `CrossEntropyWithSoftmax`. Example (`|Loss:SquaredError`).
+- Eval: - defines the function during testing and evaluation for the model. Supported functions:`SquaredError`, `ClassificationError`, `ClassificationAccuracy`,`RMSError`,`MSError`. 
 
 Supported loss and evaluation functions defined directly in CNTK library:
 - `SquaredError `-used for regression models,
@@ -284,11 +255,11 @@ Training process is defined with default implemented minibatch source, with 500 
 The last keyword is paths, which contains file paths for correctly working
 mlconfig.
 
-- `Training`: - path of the training dataset file
-- `Validation`: - path of the validation dataset file¸
-- `Test`: - path of the test dataset file used for evaluation
-- `TemModels`: - path where models are stred during training process
-- `Models`: - path where sored the best model once the training process finished
+- `Training`: - path of the training data set file
+- `Validation`: - path of the validation data set file¸
+- `Test`: - path of the test data set file used for evaluation
+- `TemModels`: - path where models are stored during training process
+- `Models`: - path where stored the best model once the training process finished
 - `Result`: - full path name where the result of the evaluation process stored.
 - `Logs `– path of log folder. Location of log files.
 
@@ -310,8 +281,7 @@ Beside comment very important information is separator. There are three kinds of
 - `;` semicolon.
 
 Double point separates the keyword and set of parameters, as well as parameters names of their values.
-Vertical line separates keyword parameters.
-Space separates parameter values, and semicolon separated list of values for the parameter.
+Vertical line separates keyword parameters. Space separates parameter values, and semicolon separated list of values for the parameter.
 
 So, let’s see the following example:
 
