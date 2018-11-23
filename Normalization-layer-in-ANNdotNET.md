@@ -12,7 +12,7 @@ Beside those types there are plenty of other methods which can be used. Usually 
 
 As can be observed, the Normalization layer is placed between input and first hidden layer. Also the Normalization layer contains the same neurons as input layer and produced the output with the same dimension as the input layer.
 
-In order to implement Normalization layer, the following requirements must bemet:
+In order to implement Normalization layer, the following requirements must be met:
 
 - calculate average 
 ![\\mu](https://github.com/bhrnjica/anndotnet/blob/master/docs/images/7d9f7758f3b32a50f4d2d70cfd07d1e3.png)
