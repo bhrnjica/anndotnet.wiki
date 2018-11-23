@@ -215,225 +215,72 @@ last layer doesn’t have activation function, since we except the any value.
 
 # learning:
 
-The learning: keyword defines the learning parameter. The signature of the
+The learning: keyword defines the learning parameters. The signature of the
 keyword is the following:
 
-`learning:|Type:[name] |LRate:[value] |Momentum:[value] |Loss:[funname]|Eval:[funname]`
+`learning:|Type:[name]|LRate:[value]|Momentum:[value]|Loss:[funname]|Eval:[funname]`
 
 The learning keyword has 5 parameters:
 
-1.  Type – defines the learning type. Currently supported learners: (SGDLearner,
-    MomentumSGDLearner, FSAdaGradLearner, AdaGradLearner, AdamLearner)
+- `Type `– defines the learning type. Currently supported learners: (`SGDLearner`,
+    `MomentumSGDLearner`, `FSAdaGradLearner`, `AdaGradLearner`, `AdamLearner`)
+- `LRate`: - indicates the learning rate which represent the real value. Example (`|LRate:0.01`)
+- `Momentum `– defines momentum for the learner. Example (`|Momentum:0.9`)
+- Loss: - defines the loss function for the learner.Supported loss functions:`SquaredError`,`BinaryCrossEntropy`,`CrossEntropyWithSoftmax`. Example (`|Loss:SquaredError`).
+- Eval: - defines the function during testing and evaluation for the model. Supported functions:`SquaredError`,`ClassificationError`,`ClassificationAccuracy`,`RMSError`,`MSError`. 
 
-2.  LRate: - indicates the learning rate which represent the real value. Example
-    (|LRate:0.01)
-
-3.  Momentum – defines momentum for the learner. Example (|Momentum:0.9)
-
-4.  Loss: - defines the loss function for the learner. Example
-    (|Loss:SquaredError).
-
-5.  Eval: - defines the function during testing and evaluation for the model.
-
-Currently supported loss and evaluation functions defined directly in CNTK
-library:
-
-1.  SquaredError -used for regression models,
-
-2.  ClassificationError - for classification problems
-
-3.  BinaryCrossEntropy - Computes the binary cross entropy (aka logistic loss)
-    between the output and target,
-
-4.  CrossEntropyWithSoftmax - computes the cross entropy between the
+Supported loss and evaluation functions defined directly in CNTK library:
+- `SquaredError `-used for regression models,
+- `ClassificationError `- for classification problems.
+- `BinaryCrossEntropy `- Computes the binary cross entropy (aka logistic loss) between the output and target,
+- `CrossEntropyWithSoftmax `- computes the cross entropy between the
     target_vector and the softmax of the output_vector.
 
 Several additional custom functions are implemented, and they can be used in
 training models:
 
-1.  RMSError - root mean square error,
+- `RMSError `- root mean square error,
+- `MSError `- mean squared error.
 
-2.  MSError - mean squared error.
-
-Example of learning parameters 
--------------------------------
+## Example of learning parameters 
 
 Example of learning parameters in ANNdotNET GUI tool for Bike Sharing looks
 like:
 
-![](Images/43a59f2ec771889ed5a5ad8e105a647c.png)
+![](https://github.com/bhrnjica/anndotnet/blob/master/docs/images/43a59f2ec771889ed5a5ad8e105a647c.png)
 
 The same set of parameters in mlconfig file looks like:
+`learning:|Type:AdaGradLearner |LRate:0.01 |Momentum:0.9|Loss:SquaredError|Eval:SquaredError|L1:0|L2:0`
 
->   learning:|Type:AdaGradLearner |LRate:0.01 |Momentum:0.9
->   |Loss:SquaredError|Eval:SquaredError|L1:0|L2:0
+The learner type is `AdaGradLearner`, with` 0.01` of learning rate, and `0.9` of momentum. The loss function is `Squared error`, and the evaluation function is `Squared error`.
 
-The learner type is AdaGradLearner, with 0.01 of learning rate, and 0.9 of
-momentum. The loss function is Squared error, and the evaluation function is
-Squared error.
+# training:
 
-training:
-=========
+The `training: `keyword defines the training parameters. Typical training parameters defined in mlconfig file are:
+`training: |Type:[type] |BatchSize:[number] |Epochs:[number]|Normalization:[Feature1 Feature2 …]|SaveWhileTraining:[0/1]|RandomizeBatch:[0/1]|ProgressFrequency:[0/1]|FullTraininfSetEval:[0/1]`
 
-The training: keyword defines the training parameters. Typical training
-parameters defined in mlconfig file are:
+- The first parameter is the type which indicates should we used `default`, or `custom` implemented minibatch source. Possible values (`custom, default`).
 
->   training: |Type:[type] |BatchSize:[number] |Epochs:[number]
->   |Normalization:[Feature1 Feature2 …] |SaveWhileTraining:[0/1]
->   |RandomizeBatch:[0/1] |ProgressFrequency:[0/1] |FullTraininfSetEval:[0/1]
+- The `BatchSize `defines the size for the batch for the trainer. Possible values are 1 to size of training data set. Example (`|BatchSize:125`)
 
-The first parameter is the type which indicates should we used default, or
-custom implemented minibatch source. Possible values (custom, default).
+- The Epoch: defines the number of cycles the trainer processes all samples from the training dataset. Example (`|Epochs:12`)
 
-The BatchSize defines the size for the batch for the trainer. Possible values
-are 1 to size of training data set. Example (|BatchSize:125)
+- The Normalization: defines if the network model contains the Normalization layer which will normalize the data. Normalization layer is described [here](https://bhrnjica.net/2018/07/13/input-normalization-as-separate-layer-in-cntk-with-c/).
 
-The Epoch: defines the number of cycles the trainer processes all samples from
-the training dataset. Example (|Epochs:12)
+- `SaveWhileTraining`: - indicates if the MLFactory will save models during training process. This option should be used when we expect the model will be overtrained during training.
+- `BandmizeBatch`: - indicates if the batch will be generated randomly during training.
 
-The Normalization: defines if the network model contains the Normalization layer
-which will normalize the data. Normalization layer is described
-[here](https://bhrnjica.net/2018/07/13/input-normalization-as-separate-layer-in-cntk-with-c/).
-
-SaveWhileTraining: - indicates if the MLFactory will save models during training
-process. This option should be used when we expect the model will be
-overstrained during training.
-
-RandmizeBatch: - indicates if the batch will be generated randomly during
-training.
-
-ProgressFrequency: - defines how progress will be sent to caller, in order to
-report about training progress.
+- `ProgressFrequency`: - defines how progress will be sent to caller, in order to report about training progress.
+- `TrainedModel`: - when the model is trained, this parameter holds the path of the rained model.
 
 Simple example of training keyword which is defined in Solar production example:
 
-training:|Type:default |BatchSize:500 |Epochs:1000 |Normalization:0
-|RandomizeBatch:False |SaveWhileTraining:1 |ProgressFrequency:2
-|ContinueTraining:0
-|TrainedModel:models\\model_at_81of1000_epochs_TimeSpan_636720261828457405
+`training:|Type:default|BatchSize:500|Epochs:1000|Normalization:0|RandomizeBatch:0|SaveWhileTraining:1 |ProgressFrequency:2|ContinueTraining:0|TrainedModel:models\\model_at_81of1000_epochs_TimeSpan_636720261828457405`
 
-Training process is defined with default implemented minibatch source, with 500
-size of batch which will not be randomized, with no normalization, with saving
-models during training, and report progress every 2 epochs. The following image
-shows the training parameters in GUI tool:
+Training process is defined with default implemented minibatch source, with 500 size of batch which will not be randomized, with no normalization, with saving models during training, and report progress every 2 epochs. The following image shows the training parameters in GUI tool:
 
-![](Images/f2e2ab5a082b6a823c1362ced8452332.png)
+![](https://github.com/bhrnjica/anndotnet/blob/master/docs/images/f2e2ab5a082b6a823c1362ced8452332.png)
 
-Normalization in ANNdotNET 
-===========================
-
-Simple said, data normalization is set of tasks which transform values of any
-feature in a data set into predefined number range. Usually this range is [-1,1]
-, [0,1] or some other specific ranges. Data normalization plays very important
-role in ML, since it can dramatically improve the training process, and simplify
-settings of network parameters.
-
-There are two main types of data normalization:
-
--   MinMax normalization - which transforms all values into range of [0,1],
-
--   Gauss Normalization or Z score normalization, which transforms the value in
-    such a way that the average value is zero, and standard deviation is 1.
-
-Beside those types there are plenty of other methods which can be used. Usually
-those two are used when the size of the data set is known, otherwise we should
-use some of the other methods, like log scaling, dividing every value with some
-constant, etc. But why data need to be normalized? This is essential question in
-ML, and the simplest answer is to provide the equal influence to all features to
-change the output label. More about data normalization and scaling can be found
-on this
-[link](https://www.coursera.org/lecture/data-genes-medicine/data-normalization-jGN7k).
-
-![https://bhrnjica.files.wordpress.com/2018/07/normalization_layer.png?w=584&h=295](Images/2fe28a45f1725c6511d415357a10b594.png)
-
-As can be observed, the Normalization layer is placed between input and first
-hidden layer. Also the Normalization layer contains the same neurons as input
-layer and produced the output with the same dimension as the input layer.
-
-In order to implement Normalization layer, the following requirements must be
-met:
-
--   calculate average 
-
-    ![\\mu](Images/7d9f7758f3b32a50f4d2d70cfd07d1e3.png)
-
-    and standard deviation
-
-    ![\\sigma](Images/fe49bb139724fa9a78f59e55db89b557.png)
-
-    in training data set as well find maximum and minimum value of each feature.
-
--   this must be done prior to neural network model creation, since we need
-    those values in the normalization layer.
-
--   within network model creation, the normalization layer should be define
-    after input layer is defined.
-
-Calculation of mean and standard deviation for training data set
-================================================================
-
-Before network creation, we should prepare mean and standard deviation
-parameters which will be used in the Normalization layer as constants.
-Hopefully, the CNTK has the static method in the Minibatch source class for this
-purpose “MinibatchSource.ComputeInputPerDimMeansAndInvStdDevs”. The method takes
-the whole training data set defined in the minibatch and calculate the
-parameters.
-
-//calculate mean and std for the minibatchsource
-
-// prepare the training data
-
-var d = new DictionaryNDArrayView, NDArrayView\>\>();
-
-using (var mbs = MinibatchSource.TextFormatMinibatchSource(
-
-trainingDataPath , streamConfig, MinibatchSource.FullDataSweep,false))
-
-{
-
-d.Add(mbs.StreamInfo("feature"), new Tuple(null, null));
-
-//compute mean and standard deviation of the population for inputs variables
-
-MinibatchSource.ComputeInputPerDimMeansAndInvStdDevs(mbs, d, device);
-
- 
-
-}
-
-Now that we have average and std values for each feature, we can create network
-with normalization layer. ANNdotNET library supports multiple group of features.
-For example, the input variables can consist of categorical and numerical
-features. In case of categorical features, normalization should not be applied,
-so normalization layer should be created only for numerical group of features.
-
-The following example shows two groups of features Item and Sale.
-
->   \|Item 1 0 0 0 0 0 0 0 0 0 \|Sale 18 10 14 6 5 18 14 6 4 19 12 20 19 12 2 6
->   16 9 13 10 2 5 5 5 6 6 10 9 12 4 \|item_cnt 3
-
-As can be seen we have Item which is typical categorical variable represented
-with One-Hot encoding vector, and Sale features which is numerical group of
-features.
-
-The MLConfig file should be defined as:
-
->   features:\|Item 10 0 \|Sale 30 0
-
->   labels:\|item_cnt 1 0
-
-Based on the above sample, we should define normalization only for Sale feature.
-So, the training parameters may be defined as:
-
->   training: \|Type: default \|BatchSize: 480 \|Normalization:Sale
->   \|Epochs:1000 \|SaveWhileTraining: 1 \|RandomizeBatch: 1
->   \|ProgressFrequency: 1 \|FullTrainingSetEval:1
-
-As can be seen Normalization contains only features group which is numerical.
-For example in case there are two numerical features group Sales and Prices,
-normalization would be defined as: \|Normalization:Sale;Prices.
-
-Note: features group are separated with semicolon.
 
 Paths in mlconfig 
 ==================
