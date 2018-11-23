@@ -1,4 +1,4 @@
-Welcome to the ANNdotNET wiki!
+Welcome to the ANNdotNET deep learning tool on .NER wiki!
 
 The following links provides useful information in order to start using and developing ANNdotNET:
 
