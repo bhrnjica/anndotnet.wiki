@@ -17,7 +17,7 @@ In order to write proper mlconfig file, the user should define 8 keywords:
 
 Each keyword consists of several parameters (`pn`) and values (`pv`) which must be specified in one line. In case mlkeyword is defined in more than one line the mlcofing will not be parsed correctly. mlconfig keyword defined set of parameters through defining parameter names, followed by parameter values. 
 
-So every keyword is written in the following templates:
+So every keyword is written in the following template:
 `[mlkeyword]:[pv]` or `[mlkeyword]:[pn]:[pv] `
 
 In case more than one parameters it is used `'|'` as parameter separator.For example:
@@ -86,60 +86,46 @@ Values cv1, cv2, cv3 are class values of categorical variable in second column.
 
 # features: and labels:
 
-When describing features and labels in mlconfig file, the following signatures
+When describing features and labels in the mlconfig file, the following signatures
 should be applied:
 
->   features:\|[featurename1] [dimension] [isSparsedata]  
->   \|[featurename2] [dimension] [isSparsedata]  
->   ...
+features:\|[featurename1] [dim] [isSparsedata] \|[featurename2] [dim1;dim2] [isSparsedata] ...
+labels:\|[labelname1] [dim] [isSparsedata] \|[labelname2] [dim1;dim2;dim3] [isSparsedata] ...
 
->   labels:\|[labelname1] [dimension] [isSparsedata]  
->   \|[labelname2] [dimension] [isSparsedata]  
->   ...
+Each feature and label are defined with 3 parameters:
+- `name `- name of the variable. The name must be the same as the name from the dataset file.
+- `dimension `- dimension of the variable
+- `issparsedata `- indicates is data written in sparse format.
 
-Each feature and label must be defined with 3 parameters:
+So, in case of iris data set features are define:
+```
+features:\|iris_measures 1;4 0  
+labels:\|species 3 0
+```
 
--   name,
-
--   dimension,
-
--   sparsdata.
-
-So, in case of iris dataset features are define:
-
->   features:\|irismeasures 4 0  
->   labels:\|species 3 0
-
-It means the iris dataset has 4 features which is grouped in “irismeasures”
-name, with 4 dimensions, which identifies 4 features and it is not sparse data.
-The labels is defined as species with one-hot encoding vector of 3 classes
+It means the iris data set has 4 features which is grouped in `iris_measures`
+name, with 1x4 dimensions, which identifies 4 features and it is not written in sparse data.
+The keyword `labels `is defined as species with `one-hot encoding` vector of 3 classes
 
 Assume we have an example for features and labels definition with the following
 case:
-
->   features:\|year 3 1 \|month 12 1\|shop 52 1\|item 5100 1\|cnt_past3m 3 0
-
->   labels:\|item_cnt_month 1 1 0
-
+```
+features:\|year 3 1 \|month 12 1\|shop 52 1\|item 5100 1\|cnt_past3m 3 0
+labels:\|item_cnt_month 1 1 0
+```
 As can be seen, in this example there are 5 different group of features. The
 features are described in the following text:
 
-1.  feature name = year, with dimension of 3, and it is sparse data (1).
-
-2.  feature name = item, with 5100 dimensions, and this feature is sparse data
-    (1).
-
-3.  feature name= cnt_past3m, with 3 dimensions, and this data is not (0)
-    sparse.
-
-4.  label name= item_cnt_month, with 1 dimension, and it is not (0) sparse data.
+- feature name: = `year`, with dimension of 3, and it is sparse data (1).
+- feature name: = `item`, with 5100 dimensions, and this feature is sparse data (1).
+- feature name: `cnt_past3m`, with 3 dimensions, and this data is not (0)  sparse.
+- label name: `item_cnt_month`, with 1 dimension, and it is not (0) sparse data.
 
 Definition of features and labels are closely related on how mlready dataset is
 generated. In case of the above definition one row for corresponded mlready
-dataset is given as:
+data set is given as:
 
->   \|year 2:1 \|item 3906:1 \|cnt_past3m 0.02696543 0.02696543 0.02696543
->   \|item_cnt_month 0.02696543
+` \|year 2:1 \|item 3906:1 \|cnt_past3m 0.02696543 0.02696543 0.02696543\|item_cnt_month 0.02696543`
 
 We can see that the row defines with 3 groups of features and one group of
 labels. Two features are category and one is numeric feature. Also label is of
@@ -148,8 +134,7 @@ numeric type, since it has only one dimension.
 It is recommended to review other examples to see how the features and labels
 defined.
 
-network: 
-=========
+# network: 
 
 network: keyword defines the network model. It can be of type:
 
