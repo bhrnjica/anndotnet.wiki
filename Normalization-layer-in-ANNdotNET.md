@@ -6,9 +6,7 @@ There are two main types of data normalization:
 - Gauss Normalization or Z score normalization, which transforms the value in
     such a way that the average value is zero, and standard deviation is 1.
 
-Beside those types there are plenty of other methods which can be used. Usually those two are used when the size of the data set is known, otherwise we should use some of the other methods, like log scaling, dividing every value with some constant, etc. But why data need to be normalized? This is essential question in ML, and the simplest answer is to provide the equal influence to all features to change the output label. More about data normalization and scaling can be found on this:
-
-[link](https://www.coursera.org/lecture/data-genes-medicine/data-normalization-jGN7k).
+Beside those types there are plenty of other methods which can be used. Usually those two are used when the size of the data set is known, otherwise we should use some of the other methods, like log scaling, dividing every value with some constant, etc. But why data need to be normalized? This is essential question in ML, and the simplest answer is to provide the equal influence to all features to change the output label. More about data normalization and scaling can be found on this:[link](https://www.coursera.org/lecture/data-genes-medicine/data-normalization-jGN7k).
 
 ![https://bhrnjica.files.wordpress.com/2018/07/normalization_layer.png?w=584&h=295](Images/2fe28a45f1725c6511d415357a10b594.png)
 
