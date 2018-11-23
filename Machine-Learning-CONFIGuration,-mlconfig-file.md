@@ -2,10 +2,12 @@ mlconfig file
 =============
 
 In this section it will be briefly described the structure of the mlconfig file,
-and how to create it from scratch. The mlconfig file consist of 8 keywords:
+and how to create it from scratch.The mlconfig file represent central part of the ANNdotNET tool, since it is a basic file in order to run deep learning with ANNdotNET.
+
+In order to write proper mlconfig file, the user should define 8 keywords:
 
 - `configid`: - unique identifier of the mlconfig,
-- `metadata`:- meta information about dataset.
+- `metadata`:- meta information about data set.
 - `features`: - defines features for the model
 - `labels`: - defines labels for the model
 - `network`: - defines neural network model to be trained
@@ -13,14 +15,32 @@ and how to create it from scratch. The mlconfig file consist of 8 keywords:
 - `training`: - defines training parameters,
 - `path `– defines paths to files needed during training and evaluation.
 
-Each above keyword consists of several parameters and values. The syntax of the
+Each keyword consists of several parameters (`pn`) and values (`pv`) which must be specified in one line. In case mlkeyword is defined in more than one line the mlcofing will not be parsed correctly. mlconfig keyword defined set of parameters through defining parameter names, followed by parameter values. 
+
+So every keyword is written in the following templates:
+`[mlkeyword]:[pv]` or `[mlkeyword]:[pn]:[pv] `
+
+In case more than one parameters it is used `'|'` as parameter separator.For example:
+
+`[mlkeyword]:|[pn1]:[pv1]|[pn2]: [pv2]`
+
+Parameter name (`pn`) may have one or more parameter values (> pv). Each parameter value is separated using `' '` space or semicolon `';'`. For example:
+
+`[mlkeyword]:|[pn1]:[pv1] [pv2]` or `[mlkeyword]:|[pn1]:[pv1];[pv2]`
+
+Semicolon and space can be mixed in case some parameter value can be of different type. For example, input feature can be a vector or matrix or tensor. For example this is correct ml syntax;
+`[mlkeyword]:|[pn1]:[pv11;pv12] [pv2] [pv3]`
+The last syntax indicates the first parameter value, consist of two numbers, then second and third parameter values are just a values.
+
+## Making comment in the `mlcofig `file
+
 mlconfig file allows you to create as many empty lines as you like. In case you
 want to add comment in the file, the sentence must begin with exclamation ‘!’.
 Order of the keywords is irrelevant. Every keyword must end in one line.
 
 For example, the following content represent typical `mlconfig `file:
-
-!\*\*\*\*\*\*\*ANNdotNET v1.0\*\*\*\*\*\*\*\*\*\*\*\*
+```
+!ANNdotNET v1.5
 !Iris mlconfig file iris.mlconfig
 !configid represent the unique identified of the configuration
 modelid:33fe0968-d640-4b53-97dc-982dcf2b1cad
@@ -40,35 +60,31 @@ labels:\|species 3 0
 network:\|Layer:Normalization 0 0 0 None 0 0 \|Layer:Dense 5 0 0 ReLU 0 0 \|Layer:Dense 3 0 0 Softmax 0 0
 
 !Learning parameter information
-learning:\|Type:SGDLearner \|LRate:0.01 \|Momentum:0.9 \|Loss:CrossEntropyWithSoftmax\|Eval:ClassificationAccuracy\|L1:0\|L2:0
+learning:\|Type:SGDLearner \|LRate:0.01 \|Momentum:0.9 \|Loss:CrossEntropyWithSoftmax \|Eval:ClassificationAccuracy\|L1:0\|L2:0
 
 !Training parameters information
 training:\|Type:default \|BatchSize:65 \|Epochs:1000 \|Normalization:0 \|RandomizeBatch:False \|SaveWhileTraining:1 \|ProgressFrequency:50 \|ContinueTraining:0 \|TrainedModel:models model_at_952of1000_epochs_TimeSpan_636720117054117391
 
 !Components of the mlconfig paths
 paths:\|Training:data\\mldataset_train \|Validation:data\\mldataset_valid \|Test:data\\mldataset_valid \|TempModels:temp_models \|Models:models \|Result:FFModel_result.csv \|Logs:log
-
+```
 # configid
 
-this GUID value is generated automatically and supposed to be unique identifier
-for the mlconfig file. When mlconfig file is created manualy, it can be any
-string value.
+Each `mlconifg` has unique identifier GUID. The GUID value is generated automatically and supposed to be identifier for several components used by ANNdotNET MLEngine. When `mlconfig `file is created manually, it can be any string value. Syntax for the keyword is:
+`modelid:[guid_string]`
 
-# metada:
-
-The metadata keyword contains meta information about dataset. The information is
+# metadata:
+The metadata keyword contains meta information about data set. The information is
 arranged as list of columns, where each column contains: name, type, kind of
-variable and missing value type.
+variable, missing value type, and class values in case of categorical variable. 
 
->   metadata:\|Column01:[name] [type] [kind] [missingtype]  
->   \|Column02:[name] [type] [kind] [missingtype]  
->   ...
+`metadata:\|Column01:[name];[type];[kind];[missingtype] \|Column02:[name];[type];[kind];[missingtype];[cv1][cv2]\|Column03:.... ` 
+Values cv1, cv2, cv3 are class values of categorical variable in second column.
 
-The number of columns must be the same as number of dimensions of features and
-labels.
+> Note: The number of columns must be the same as number of dimensions of features and
+> labels.
 
-features: and labels:
----------------------
+# features: and labels:
 
 When describing features and labels in mlconfig file, the following signatures
 should be applied:
