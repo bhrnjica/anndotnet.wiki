@@ -125,7 +125,7 @@ Definition of features and labels are closely related on how mlready dataset is
 generated. In case of the above definition one row for corresponded mlready
 data set is given as:
 
-` |year 2:1 |item 3906:1 |cnt_past3m 0.02696543 0.02696543 0.02696543|item_cnt_month 0.02696543`
+`|year 2:1 |item 3906:1 |cnt_past3m 0.02696543 0.02696543 0.02696543|item_cnt_month 0.02696543`
 
 We can see that the row defines with 3 groups of features and one group of
 labels. Two features are category and one is numeric feature. Also label is of
@@ -136,62 +136,54 @@ defined.
 
 # network: 
 
-network: keyword defines the network model. It can be of type:
+`network:` keyword defines the network model. It can be of type:
 
--   default – all network parameters are provided in the ml config file,
-
--   custom - network model are provided as C# method in extension project.
+- `default `– all network parameters are provided in the ml config file,
+- `custom `- network model are provided as C# method in extension project.
 
 In order to define custom network model, the following line must be defined:
 
-network:|Layer:Custom
+`network:|Layer:Custom`
 
-So, when first layer is of Custom type, the API tries to call the delegate
-method specified by the last argument of the MachineLearning.Run. In case the
+So, when first layer is of `Custom `type, the API tries to call the delegate
+method specified by the last argument of the `MachineLearning.Run`. In case the
 custom model implementation is not provided, the exception is thrown by
 specifying the exception message.
 
 For default network type we can define various network models. The network
 keyword has the following signature:
-
-network:|Layer1:[Type][HDimension] [CDimension] [DropOutPrecentige]
-[Activation] [Peephole] [Stabilization] |Layer2: :[Type][HDimension]
-[CDimension] [DropOutPrecentige] [Activation] [Peephole] [Stabilization] …
-
+```
+network:|Layer1:[Type][Param1] [Param2] [Param3] [FParam] [BParam1] [BParam2] |Layer2:[Type][Param1] [Param2] [Param3] [FParam] [BParam1] [BParam2]|Layer3:...
+```
 As can be seen, network consist of layers. Each Layer has 7 parameters which may
 be define. You can have as many layers as you like. This means you can make
 network of arbitrary size.
 
-Type of network parameters can have the following value:
+`Type `of network parameters can have the following value:
 
--   Normalization – implements normalization layer,
-
--   Dense – implements dense layer
-
--   LSTM – implements Long Short-Term memory layer,
-
--   DropOut -implements dropout layer.
-
--   Embedding- implements Embedding layer.
+- `Normalization `– implements normalization layer,
+- Scale - implements layer of scalar value, each feature is multiply by this value. This layer is handy when modelling time series, in order to normalize data.
+- `Dense `– implements dense layer
+- `Embedding`- implements Embedding layer.
+- `DropOut `-implements dropout layer.
+- `LSTM `– implements Long Short-Term memory layer,
+- `NALU `- implements Neural Arithmetic Logic Units layer,
+- `Conv1D` - convolution 1D layer,
+- `Conv2D` - convolution 2D layer,
+- `Polling1D`- pooling 1D layer,
+- `Polling2D` - pooling 2D layer,
+- `CudaStackedLSTM`- implementation of CNTK stacked LSTMrecurrent layer,
+- `CudaStackedGRU` - implementation of CNTK stacked GRU recurrent layer.
 
 Other layer parameters can be summarizing to:
 
-1.  Type [layertype] - type layer name
-
-2.  HDimension [number] – defines the dimension of layer output.
-
-3.  CDimension[number]- defines the dimensions of LSTM cell (only for LSTM
-    layer).
-
-4.  Activation [name] – defines the activation function for the layer.
-
-5.  DropOut [precentige]- defines drop values in percentage (only dropout
-    layer).
-
-6.  peephole[0/1]- is the LSTM layer with peephole (only for LSTM layer),
-
-7.  stabilization[0/1]- is the LSTM layer with stabilization (only for LSTM
-    layer).
+- Type [layertype] - type layer name
+- Param1[number] – defines the first numeric parameter of the layer.Depending of the layer it has different meaning.
+- Param2[number] – defines the second numeric parameter of the layer.
+- FParam [name] – defines parameter indicated function (activation, arithmetic, or other function ).
+- Param3 [number]- defines the third numeric parameter of the layer.
+- BParam1 [0,1] - defines Boolean value parameter.
+- BParam2 [0,1] - defines Boolean value parameter.
 
 Schematic picture of sample network model which is presented as list of layer is
 shown below:
