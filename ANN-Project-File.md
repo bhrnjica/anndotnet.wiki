@@ -1,6 +1,10 @@
 # annproject file
 
-In this section it will be briefly described the structure of the annproject file. The annproject file consists of 3 keywords:
+In this section it will be briefly described the structure of the annproject file. ann project is main file type for ANNdotNET GUI tool. The project file is defined to hold information about raw data set from which the ml data sets will be created, list of currently created ML configurations and parser details. The ann project can hold arbitrary number of ml configuration files. The project file can be created by pressing New command in ANNdotNET.Two kind of ann project can be created:
+- Default - which support classic table based data frame set, where the data is separated in different columns.It is also support generation of Data Frame from time series data.      
+- Image classification - specially developed for Image Classification ML.
+ 
+The annproject file consists of 3 keywords:
 - `project:` - contains information of the project
 - `data:` - contains information about raw data set.
 - `parser:` - parser information while parsing `rawdataset `file.
