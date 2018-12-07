@@ -5,19 +5,15 @@ Introduction to mlconfig and annproject files
 ---------------------------------------------
 
 The basic file of ANNdotNET is machine learning configuration file, shortly
-named mlconfig. The mlconfig file holds the information about: features, labels,
-learning and training parameters, neural network model and set of paths required
+named `mlconfig`. The `mlconfig `file holds the information about: `features`, `labels`,
+`learning `and `training parameters`, `neural network configuration` and set of `paths `required
 for running machine learning solution. Whenever an user presses Run button from
-ANNdotNET GUI Tool or Run command/method from ANNdotNET CMD, the training
-process start by loading the mlconfig file into application memory.
+`ANNdotNET GUI` or Run command/method from `ANNdotNET CMD`, the training
+process start by loading the `mlconfig `file into application memory.
 
-Furthermore, the ANNdotNET GUI Tool uses annproject file (\*.ann) which can hold
-information of one or more mlconfig files. The user start creating new mlconfig
-file first by pressing New button. Then the user must load the raw dataset. Once
-the user finished with project creation and loading raw dataset in the project,
-then the new mlconfig based on the project settings and raw dataset can be
-created. The following image shows Breast Cancer annproject created based on the
-BreatsCancer dataset. The project consists of two mlconfig files. Each ml config
+Furthermore, the ANNdotNET GUI Tool uses `annproject` file (\*.ann) which can hold
+information of one or more `mlconfig` files. The user start creating new mlconfig
+file first by pressing `New->Default` button. Then the user must load the raw dataset. In case the `New->Image Classification` command is pressed, the user has to provide paths for each image labels. Regardless of the created project, the `mlconfig` should be created. As an example following image shows Breast Cancer annproject created based on the Breast Cancer data set. The project consists of two mlconfig files. Each ml config
 file holds different ml configuration. This is very handy in case you want to
 find best possible neural network model for different ml configuration. This is
 natural way of doing data science.
