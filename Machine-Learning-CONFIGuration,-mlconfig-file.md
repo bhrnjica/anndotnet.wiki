@@ -297,7 +297,7 @@ There are four kind of separators:
 - ` `  - space,
 - `;` semicolon.
 
-`:` - separates the keyword and parameters, as well as parameters names of their values.
+`:` - separates the keyword and parameters, as well as parameters name of their values.
 
 `|` - separates parameters within the keyword.
 
