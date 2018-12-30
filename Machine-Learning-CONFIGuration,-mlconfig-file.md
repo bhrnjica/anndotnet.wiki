@@ -127,7 +127,7 @@ features:|features 3;98;98;1 0
 labels:|labels 2 0 
 ```
 
-Each image feature is described by 4 numbers ``(channel;height;width;augmentation)``. The feature is defined with 3x98x98 (98 width, 98 height and 3 channels). The last value from semicolon separation indicated the Image Data Augmentation. 
+Each image feature is described by 4 numbers ``(channel;height;width;augmentation)``. The image is defined with 3x98x98 (98 width, 98 height and 3 channels). The last value from semicolon separation indicates the Image Data Augmentation. 
 
 1- means augmentation is enabled, while  
 0- means augmentation is disabled.
