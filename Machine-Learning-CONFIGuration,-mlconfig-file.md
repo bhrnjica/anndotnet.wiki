@@ -119,6 +119,21 @@ Definition of features and labels are closely related on how mlready dataset is 
 
 We can see that the row defines with 3 groups of features and one group of labels. Two features are category and one is numeric feature. Also label is of numeric type, since it has only one dimension. It is recommended to review other examples to see how the features and labels defined.
 
+Assume image classification is described in the mlconfig file. The features and labels are defined by map file containing image paths and label index.  
+In mlconfig file the features are defined as: 
+ 
+```
+features:|features 3;98;98;1 0   
+labels:|labels 2 0 
+```
+
+Each image feature is described by 4 numbers ``(channel;height;width;augmentation)``. The feature is defined with 3x98x98 (98 width, 98 height and 3 channels). The last value from semicolon separation indicated the Image Data Augmentation. 
+
+1- means augmentation is enabled, while  
+0- means augmentation is disabled.
+
+
+The last parameter value 0 means the data is not sparse.
 # network: 
 
 `network:` keyword defines the network model. It can be of type:
