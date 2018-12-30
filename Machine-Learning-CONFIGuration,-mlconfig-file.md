@@ -287,16 +287,20 @@ As can be seen, paths keyword defines the path for `training`, `validation `and 
 
 # Other information about mlconfig file
 
-The mlconfig file can define comments, which are important during explanation about some parameters and options. All examples provided in the MLFactory solution are commented and each parameters is explained.
+The mlconfig file can define comments, which are important during explanation about parameters and options.
+Beside comment, important information in the mlconfig file is separators. 
 
-Beside comment very important information is separator. There are three kinds of separators:
--`:` -double point
--`|` -vertical line,
+There are three four kind of separators:  
+
+- `:` -double point
+- `|` -vertical line,
 - ` `  - space,
 - `;` semicolon.
 
-Double point separates the keyword and set of parameters, as well as parameters names of their values.
-Vertical line separates keyword parameters. Space separates parameter values, and semicolon separated list of values for the parameter.
+`:` - separates the keyword and parameters, as well as parameters names of their values.
+`|` - separates parameters within the keyword.
+` ` - separates parameter values.
+`;` - separates list of values for the parameter.
 
 So, let’s see the following example:
 
