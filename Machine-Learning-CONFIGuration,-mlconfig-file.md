@@ -298,8 +298,11 @@ There are four kind of separators:
 - `;` semicolon.
 
 `:` - separates the keyword and parameters, as well as parameters names of their values.
+
 `|` - separates parameters within the keyword.
+
 ` ` - separates parameter values.
+
 `;` - separates list of values for the parameter.
 
 So, let’s see the following example:
