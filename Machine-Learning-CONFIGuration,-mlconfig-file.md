@@ -290,7 +290,7 @@ As can be seen, paths keyword defines the path for `training`, `validation `and 
 The mlconfig file can define comments, which are important during explanation about parameters and options.
 Beside comment, important information in the mlconfig file is separators. 
 
-There are three four kind of separators:  
+There are four kind of separators:  
 
 - `:` -double point
 - `|` -vertical line,
