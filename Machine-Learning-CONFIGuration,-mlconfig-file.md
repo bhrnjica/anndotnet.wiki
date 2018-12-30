@@ -285,7 +285,7 @@ in the case of solar production example:
 
 As can be seen, paths keyword defines the path for `training`, `validation `and `testing `data sets, storing models during training and final stage, and the path where the result will be stored when the model is evaluated.
 
-# Other information about mlconfig file
+# Separators in mlconfig
 
 The mlconfig file can define comments, which are important during explanation about parameters and options.
 Beside comment, important information in the mlconfig file is separators. 
